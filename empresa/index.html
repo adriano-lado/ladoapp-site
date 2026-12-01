@@ -6,12 +6,17 @@
 <title>Lado · Área da empresa</title>
 <meta name="description" content="Entre com sua conta de empresa para cadastrar, contratar Vitrine ou Destaque, ver estatísticas e cuidar da assinatura.">
 <meta name="theme-color" content="#1B2228">
+<meta property="og:title" content="Lado · Área da empresa">
+<meta property="og:description" content="Entre com sua conta de empresa para cadastrar, contratar Vitrine ou Destaque, ver estatísticas e cuidar da assinatura.">
+<meta property="og:image" content="https://ladoapp.com.br/logo.png">
+<meta property="og:image:width" content="512">
+<meta property="og:image:height" content="512">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../estilo.css?v=20261103j">
+<link rel="stylesheet" href="../estilo.css?v=20261111a">
 <script>/* Modo app: páginas abertas pelo app (?app=1) não mostram planos, preços nem links de compra. */
 (function(){var d=document.documentElement,on=/[?&]app=1(&|$)/.test(location.search);
 try{if(on)sessionStorage.setItem('ladoApp','1');on=on||sessionStorage.getItem('ladoApp')==='1';}catch(e){}
-if(on){d.classList.add('modo-app');if(/^\/(empresa|planos)\//.test(location.pathname))d.classList.add('app-bloq');}})();</script>
+if(on){d.classList.add('modo-app');if(/^\/(empresa|empresas|planos)\//.test(location.pathname))d.classList.add('app-bloq');}})();</script>
 <script>/* Origem do cadastro (20/11): guarda neste aparelho, por 30 dias, só o nome da campanha do link (utm_*).
 Não é cookie de terceiros, não vai para a Meta; vira um registro da empresa quando ela se cadastra. */
 (function(){try{if(/[?&]app=1(&|$)/.test(location.search))return;var q=new URLSearchParams(location.search),o={},n=0;
@@ -23,7 +28,7 @@ if(a&&a.t&&Date.now()-a.t<30*864e5)return;o.pagina=location.pathname.slice(0,100
 <body>
 <header class="topo">
   <a class="marca" href="../" aria-label="Lado, página inicial"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><clipPath id="pl"><rect width="50" height="100"/></clipPath><clipPath id="pr"><rect x="50" width="50" height="100"/></clipPath></defs><path clip-path="url(#pl)" d="M50 96C50 96 16 60 16 37a34 34 0 0 1 68 0C84 60 50 96 50 96z" fill="#E2483D"/><path clip-path="url(#pr)" d="M50 96C50 96 16 60 16 37a34 34 0 0 1 68 0C84 60 50 96 50 96z" fill="#2F66D8"/><circle cx="50" cy="37" r="12" fill="#fff"/></svg><span>lado</span></a>
-  <nav aria-label="Menu"><a href="../como-usar/">Como usar</a><a href="../#como-funciona">Como funciona</a><a class="so-site" href="../#empresas">Para empresas</a><a href="../suporte/">Suporte</a></nav>
+  <nav aria-label="Menu"><a href="../como-usar/">Como usar</a><a href="../#como-funciona">Como funciona</a><a class="so-site" href="../empresas/">Para empresas</a><a href="../suporte/">Suporte</a></nav>
 </header>
 <main>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
@@ -289,6 +294,10 @@ function metaEvento(evento, extra) {
       fbq('init', '1447078484261423');
     }
     fbq('track', evento, extra || {});
+    try {
+      if (!window.tlq) { !function(t,l,r,o,c,k,s){if(t.tlq)return;c=t.tlq=function(){c.callMethod?c.callMethod(arguments):c.queue.push(arguments)};if(!t._tlq)t._tlq=c;c.push=c;c.loaded=!0;c.version='1.0';c.src=o;c.queue=[];k=l.createElement(r);k.async=!0;c.pd=false;c.tools=null;k.src=o;s=l.getElementsByTagName(r)[0];s.parentNode.insertBefore(k,s);k.onerror=function(){o='https://sivuca.ladoapp.com.br/js/script-dynamic.js?k=LS-68709090-3&m=man&version=1796165772842';t._tlq.src=o;var k2=l.createElement(r);k2.async=!0;k2.src=o;k2.onerror=function(){o='https://api.us-1.tracklution.com/js/script-dynamic.js?k=LS-68709090-3&m=man&version=1796165772842';t._tlq.src=o;var k3=l.createElement(r);k3.async=!0;k3.src=o;s.parentNode.insertBefore(k3,s)};s.parentNode.insertBefore(k2,s)}}(window,document,'script','https://wobocu.ladoapp.com.br/js/script-dynamic.js?k=LS-68709090-3&m=man&version=1796165772842');tlq('init','LS-68709090-3'); }
+      if (evento === 'Purchase' && extra) tlq('track', 'Purchase', { value: extra.value, currency: extra.currency }); else tlq('track', evento);
+    } catch (y) { /* Tracklution: só o nome do evento e o valor do plano */ }
   } catch (x) { /* nunca atrapalha o cadastro nem o pagamento */ }
 }
 const PRECO_META = { vitrine: 39.9, destaque: 79.9 };
