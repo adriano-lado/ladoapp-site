@@ -6,18 +6,23 @@
 <title>Lado · Política de privacidade</title>
 <meta name="description" content="Como o Lado trata seus dados (LGPD).">
 <meta name="theme-color" content="#1B2228">
+<meta property="og:title" content="Lado · Política de privacidade">
+<meta property="og:description" content="Como o Lado trata seus dados (LGPD).">
+<meta property="og:image" content="https://ladoapp.com.br/logo.png">
+<meta property="og:image:width" content="512">
+<meta property="og:image:height" content="512">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../estilo.css?v=20261103j">
+<link rel="stylesheet" href="../estilo.css?v=20261111a">
 <script>/* Modo app: páginas abertas pelo app (?app=1) não mostram planos, preços nem links de compra. */
 (function(){var d=document.documentElement,on=/[?&]app=1(&|$)/.test(location.search);
 try{if(on)sessionStorage.setItem('ladoApp','1');on=on||sessionStorage.getItem('ladoApp')==='1';}catch(e){}
-if(on){d.classList.add('modo-app');if(/^\/(empresa|planos)\//.test(location.pathname))d.classList.add('app-bloq');}})();</script>
+if(on){d.classList.add('modo-app');if(/^\/(empresa|empresas|planos)\//.test(location.pathname))d.classList.add('app-bloq');}})();</script>
 <style>.modo-app .so-site{display:none!important}.app-bloq main>*{display:none!important}.app-bloq main::before{content:"Esta página não está disponível no app.";display:block;padding:64px 20px;text-align:center;font-size:18px}</style>
 </head>
 <body>
 <header class="topo">
   <a class="marca" href="../" aria-label="Lado, página inicial"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><clipPath id="pl"><rect width="50" height="100"/></clipPath><clipPath id="pr"><rect x="50" width="50" height="100"/></clipPath></defs><path clip-path="url(#pl)" d="M50 96C50 96 16 60 16 37a34 34 0 0 1 68 0C84 60 50 96 50 96z" fill="#E2483D"/><path clip-path="url(#pr)" d="M50 96C50 96 16 60 16 37a34 34 0 0 1 68 0C84 60 50 96 50 96z" fill="#2F66D8"/><circle cx="50" cy="37" r="12" fill="#fff"/></svg><span>lado</span></a>
-  <nav aria-label="Menu"><a href="../como-usar/">Como usar</a><a href="../#como-funciona">Como funciona</a><a class="so-site" href="../#empresas">Para empresas</a><a href="../suporte/">Suporte</a></nav>
+  <nav aria-label="Menu"><a href="../como-usar/">Como usar</a><a href="../#como-funciona">Como funciona</a><a class="so-site" href="../empresas/">Para empresas</a><a href="../suporte/">Suporte</a></nav>
 </header>
 <main>
 
@@ -102,18 +107,19 @@ if(on){d.classList.add('modo-app');if(/^\/(empresa|planos)\//.test(location.path
 <li><strong>Resend</strong>: envio dos e-mails.</li>
 <li><strong>GitHub Pages</strong>: hospedagem do site.</li>
 <li><strong>Meta</strong> (Facebook e Instagram): só no site e só se você aceitar os cookies, para medir os anúncios do Lado (veja o item 10).</li>
+<li><strong>Tracklution</strong>: só no site e só se você aceitar os cookies, recebe os mesmos eventos de medição do Pixel da Meta e os repassa à Meta por conexão do servidor, para que a medição dos anúncios não se perca (veja o item 10).</li>
 <li><strong>Expo</strong>: entrega das atualizações do app.</li>
 <li><strong>BrasilAPI</strong> (dados públicos da Receita Federal) e <strong>OpenStreetMap</strong> (mapa e busca de endereço no cadastro pelo site).</li>
 </ul>
 <p>Também podemos fornecer dados a autoridades quando houver ordem judicial ou obrigação legal. Não vendemos nem alugamos dados.</p>
 
 <h2>9. Transferência internacional</h2>
-<p>Alguns fornecedores (por exemplo Google, Resend, GitHub e Expo) podem tratar dados fora do Brasil. Nesses casos, a transferência segue o art. 33 da LGPD, com fornecedores que adotam cláusulas contratuais e medidas de segurança compatíveis com a lei brasileira.</p>
+<p>Alguns fornecedores (por exemplo Google, Resend, GitHub, Expo, Meta e Tracklution) podem tratar dados fora do Brasil. Nesses casos, a transferência segue o art. 33 da LGPD, com fornecedores que adotam cláusulas contratuais e medidas de segurança compatíveis com a lei brasileira.</p>
 
 <h2 id="cookies">10. Cookies e armazenamento no aparelho</h2>
 <ul>
 <li>O app e o site guardam no aparelho apenas o necessário para funcionar: a sessão de login da empresa e preferências simples, como lembrar que você fechou um aviso.</li>
-<li><strong>Pixel da Meta (só no site, com o seu aceite).</strong> Na página inicial, no guia "Como usar", na página "Para empresas" e na página de cadastro dos anúncios (/comece) do ladoapp.com.br, se você tocar em "Aceitar" no aviso de cookies, carregamos o Pixel da Meta. Ele registra a visita, se você viu a seção para empresas e se tocou para cadastrar uma empresa, baixar o app ou falar com o suporte no WhatsApp. Na Área da empresa, só se você já tiver aceitado os cookies no site, registramos apenas que um cadastro foi concluído e que um plano foi pago (com o valor do plano), para medirmos e direcionarmos nossos anúncios no Facebook e no Instagram (base legal: consentimento). A Meta trata esses dados conforme a política dela. Não enviamos o lado de nenhuma empresa, textos digitados, e-mail, CPF ou CNPJ. O pixel não é usado no app nem nas páginas abertas pelo app. Para retirar o consentimento, apague os dados do site no navegador e toque em "Recusar" no próximo aviso.</li>
+<li><strong>Pixel da Meta (só no site, com o seu aceite).</strong> Na página inicial, no guia "Como usar", na página "Para empresas" e na página de cadastro dos anúncios (/comece) do ladoapp.com.br, se você tocar em "Aceitar" no aviso de cookies, carregamos o Pixel da Meta. Ele registra a visita, se você viu a seção para empresas e se tocou para cadastrar uma empresa, baixar o app ou falar com o suporte no WhatsApp. Na Área da empresa, só se você já tiver aceitado os cookies no site, registramos apenas que um cadastro foi concluído e que um plano foi pago (com o valor do plano), para medirmos e direcionarmos nossos anúncios no Facebook e no Instagram (base legal: consentimento). Com o mesmo aceite, carregamos também a ferramenta de medição da Tracklution (pelos endereços wobocu.ladoapp.com.br e sivuca.ladoapp.com.br), que registra os mesmos eventos e os encaminha à Meta pelo servidor. A Meta e a Tracklution tratam esses dados conforme as políticas delas. Não enviamos o lado de nenhuma empresa, textos digitados, e-mail, CPF ou CNPJ. O pixel não é usado no app nem nas páginas abertas pelo app. Para retirar o consentimento, apague os dados do site no navegador e toque em "Recusar" no próximo aviso.</li>
 <li>Na página de pagamento do site, o formulário do Mercado Pago pode usar cookies e identificar o aparelho para prevenir fraudes, conforme a política do Mercado Pago.</li>
 </ul>
 
