@@ -6,6 +6,11 @@
 <title>Lado · Para empresas: planos e comparativo</title>
 <meta name="description" content="Anúncio local com preço fixo: planos Grátis, Vitrine e Destaque, tudo o que cada um inclui e a comparação com Google Ads e Meta Ads.">
 <meta name="theme-color" content="#1B2228">
+<meta property="og:title" content="Lado · Para empresas: planos e comparativo">
+<meta property="og:description" content="Anúncio local com preço fixo: planos Grátis, Vitrine e Destaque, tudo o que cada um inclui e a comparação com Google Ads e Meta Ads.">
+<meta property="og:image" content="https://ladoapp.com.br/logo.png">
+<meta property="og:image:width" content="512">
+<meta property="og:image:height" content="512">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../estilo.css?v=20261111a">
 <script>/* Modo app: páginas abertas pelo app (?app=1) não mostram planos, preços nem links de compra. */
@@ -312,7 +317,7 @@ if(a&&a.t&&Date.now()-a.t<30*864e5)return;o.pagina=location.pathname.slice(0,100
   </nav>
 </div></footer>
 <div id="ckBanner" class="ck" hidden role="dialog" aria-label="Aviso de cookies">
-  <p>Usamos cookies da Meta (Facebook e Instagram) para medir nossos anúncios. Nenhum dado sobre esquerda ou direita é enviado. <a href="/privacidade/#cookies">Saiba mais</a></p>
+  <p>Usamos cookies da Meta (Facebook e Instagram) e da Tracklution para medir nossos anúncios. Nenhum dado sobre esquerda ou direita é enviado. <a href="/privacidade/#cookies">Saiba mais</a></p>
   <div><button type="button" id="ckNao">Recusar</button><button type="button" id="ckSim">Aceitar</button></div>
 </div>
 <style>.ck{position:fixed;left:12px;right:12px;bottom:12px;z-index:50;max-width:560px;margin:0 auto;background:#1B2228;color:#fff;border-radius:16px;padding:14px 16px;box-shadow:0 8px 30px rgba(0,0,0,.25);font-size:14px;line-height:20px}.ck p{margin:0 0 10px}.ck a{color:#fff}.ck div{display:flex;gap:8px;justify-content:flex-end}.ck button{border:0;border-radius:10px;padding:9px 16px;font:inherit;font-weight:700;cursor:pointer}#ckNao{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.4)}#ckSim{background:#fff;color:#1B2228}.ck[hidden]{display:none}</style>
@@ -326,12 +331,15 @@ function carregar(){
   fbq('set','autoConfig',false,ID);
   fbq('init',ID);
   fbq('track','PageView');
+  /* Tracklution (01/12): mesmo aceite, so nomes de eventos, sem ContactInfo */
+  try{!function(t,l,r,o,c,k,s){if(t.tlq)return;c=t.tlq=function(){c.callMethod?c.callMethod(arguments):c.queue.push(arguments)};if(!t._tlq)t._tlq=c;c.push=c;c.loaded=!0;c.version='1.0';c.src=o;c.queue=[];k=l.createElement(r);k.async=!0;c.pd=false;c.tools=null;k.src=o;s=l.getElementsByTagName(r)[0];s.parentNode.insertBefore(k,s);k.onerror=function(){o='https://sivuca.ladoapp.com.br/js/script-dynamic.js?k=LS-68709090-3&m=man&version=1796165772842';t._tlq.src=o;var k2=l.createElement(r);k2.async=!0;k2.src=o;k2.onerror=function(){o='https://api.us-1.tracklution.com/js/script-dynamic.js?k=LS-68709090-3&m=man&version=1796165772842';t._tlq.src=o;var k3=l.createElement(r);k3.async=!0;k3.src=o;s.parentNode.insertBefore(k3,s)};s.parentNode.insertBefore(k2,s)}}(window,document,'script','https://wobocu.ladoapp.com.br/js/script-dynamic.js?k=LS-68709090-3&m=man&version=1796165772842');tlq('init','LS-68709090-3');tlq('track','PageView');}catch(x){}
+  function tl(n){try{tlq('track',n)}catch(x){}}
   var visto=false,sec=document.getElementById('empresas');
-  if(sec&&'IntersectionObserver' in window){var o=new IntersectionObserver(function(es){if(!visto&&es[0].isIntersecting){visto=true;fbq('track','ViewContent',{content_name:'Para empresas'});o.disconnect();}},{threshold:0.3});o.observe(sec);}
+  if(sec&&'IntersectionObserver' in window){var o=new IntersectionObserver(function(es){if(!visto&&es[0].isIntersecting){visto=true;fbq('track','ViewContent',{content_name:'Para empresas'});tl('ViewContent');o.disconnect();}},{threshold:0.3});o.observe(sec);}
   document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href')||'';
-    if(/(^|\/)empresa\/?(#|$)/.test(h))fbq('track','Lead',{content_name:'Cadastro empresa'});
-    else if(/apps\.apple\.com|play\.google\.com/.test(h))fbq('track','Lead',{content_name:'Baixar app'});
-    else if(/wa\.me\/5527992650771/.test(h))fbq('track','Contact',{content_name:'WhatsApp suporte'});},true);
+    if(/(^|\/)empresa\/?(#|$)/.test(h)){fbq('track','Lead',{content_name:'Cadastro empresa'});tl('Lead');}
+    else if(/apps\.apple\.com|play\.google\.com/.test(h)){fbq('track','Lead',{content_name:'Baixar app'});tl('Lead');}
+    else if(/wa\.me\/5527992650771/.test(h)){fbq('track','Contact',{content_name:'WhatsApp suporte'});tl('Contact');}},true);
 }
 var c=ler();
 if(c==='sim'){carregar();return;}
