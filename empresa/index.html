@@ -23,6 +23,28 @@ Não é cookie de terceiros, não vai para a Meta; vira um registro da empresa q
 ['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].forEach(function(k){var v=q.get(k);if(v){o[k]=v.slice(0,100);n++;}});
 if(!n)return;var a=null;try{a=JSON.parse(localStorage.getItem('ladoOrigem')||'null');}catch(e){}
 if(a&&a.t&&Date.now()-a.t<30*864e5)return;o.pagina=location.pathname.slice(0,100);o.t=Date.now();localStorage.setItem('ladoOrigem',JSON.stringify(o));}catch(e){}})();</script>
+<script>/* Funil anônimo (02/12): conta passos por página e origem do anúncio, sem cookies e sem identificar ninguém. Não vai para a Meta. */
+(function(){try{
+if(/[?&]app=1(&|$)/.test(location.search)||document.documentElement.classList.contains('modo-app'))return;
+var p=location.pathname.replace(/\/+$/,''),pg=p===''?'inicio':p.replace(/^\//,'');
+if(['inicio','comece','empresas','como-usar','empresa'].indexOf(pg)<0)return;
+var q=new URLSearchParams(location.search),o=null;try{o=JSON.parse(localStorage.getItem('ladoOrigem')||'null');}catch(e){}
+var src=q.get('utm_source')||(o&&o.utm_source)||'',ad=q.get('utm_content')||(o&&o.utm_content)||'';
+var org=src?(src+(ad?':'+ad:'')):'(direto)';
+var vistos={};try{vistos=JSON.parse(sessionStorage.getItem('ladoFunil')||'{}');}catch(e){}
+function marca(passo,umaVez){var k=pg+'.'+passo;if(umaVez&&vistos[k])return;vistos[k]=1;try{sessionStorage.setItem('ladoFunil',JSON.stringify(vistos));}catch(e){}
+fetch('https://oxhedfbrgdaxbwkjtwiz.supabase.co/rest/v1/rpc/registrar_funil',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json',apikey:'sb_publishable_3HAUdFwaNBw8sEsGrVPtkw_OdzNtd15'},body:JSON.stringify({p_pagina:pg,p_passo:passo,p_origem:org})}).catch(function(){});}
+window.ladoFunil=function(passo){marca(passo,true);};
+marca('visita',true);
+var rolou=false;window.addEventListener('scroll',function(){if(rolou)return;var h=document.documentElement;if((window.scrollY+window.innerHeight)/h.scrollHeight>=0.5){rolou=true;marca('rolou',true);}},{passive:true});
+document.addEventListener('click',function(ev){var t=ev.target;if(!t||!t.closest)return;
+if(t.closest('#ckSim')){marca('aceitou_cookies',true);return;}if(t.closest('#ckNao')){marca('recusou_cookies',true);return;}
+var a=t.closest('a[href]');if(!a)return;var h=a.getAttribute('href')||'';
+if(/(^|\/)empresa\/?(#|\?|$)/.test(h))marca('cadastrar',true);
+else if(/apps\.apple\.com/.test(h))marca('loja_ios',true);
+else if(/play\.google\.com/.test(h))marca('loja_android',true);
+else if(/wa\.me\//.test(h))marca('whatsapp',true);},true);
+}catch(e){}})();</script>
 <style>.modo-app .so-site{display:none!important}.app-bloq main>*{display:none!important}.app-bloq main::before{content:"Esta página não está disponível no app.";display:block;padding:64px 20px;text-align:center;font-size:18px}</style>
 </head>
 <body>
@@ -717,7 +739,7 @@ async function abrirVerificacao() {
     if (o && o.verificada) {
       $('btnEnviarCodigo').classList.add('oculto');
       $('verifDestino').innerHTML = '<span class="ok">✓ Empresa verificada automaticamente!</span> O e-mail do seu login é o mesmo da Receita. Ela já está no mapa, com 14 dias de Destaque grátis. Enviamos um e-mail de boas-vindas.' + SPAM;
-      metaEvento('CompleteRegistration', { content_name: 'Cadastro empresa' });
+      metaEvento('CompleteRegistration', { content_name: 'Cadastro empresa' }); try { window.ladoFunil && window.ladoFunil('concluiu'); } catch (_) {}
       setTimeout(iniciar, 3500); return;
     }
     $('verifDestino').innerHTML = o && o.email ? `O código vai para <strong>${esc(o.email)}</strong>.` : 'Não encontramos e-mail da empresa na Receita. Fale com a equipe no WhatsApp para verificar.';
@@ -738,7 +760,7 @@ $('btnConfirmar').onclick = async () => {
   if (error) { msg('msgVerif', 'erro', esc(error.message)); return; }
   if (data === 'CODIGO_ERRADO') { msg('msgVerif', 'erro', 'Código incorreto. Confira os 6 números do e-mail.'); return; }
   msg('msgVerif', 'ok', 'Empresa verificada ✓ Já está no mapa, com 14 dias de Destaque grátis. Enviamos um e-mail de boas-vindas.' + SPAM);
-  metaEvento('CompleteRegistration', { content_name: 'Cadastro empresa' });
+  metaEvento('CompleteRegistration', { content_name: 'Cadastro empresa' }); try { window.ladoFunil && window.ladoFunil('concluiu'); } catch (_) {}
   setTimeout(iniciar, 2500);
 };
 
