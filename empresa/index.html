@@ -288,12 +288,7 @@ function metaEvento(evento, extra) {
   try {
     if (document.documentElement.classList.contains('modo-app')) return;
     if (localStorage.getItem('ladoCookies') !== 'sim') return;
-    if (!window.fbq) {
-      !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
-      fbq('set', 'autoConfig', false, '1447078484261423');
-      fbq('init', '1447078484261423');
-    }
-    fbq('track', evento, extra || {});
+    /* 02/12: a Tracklution envia ao Pixel da Meta; nosso fbq saiu para nao contar em dobro. */
     try {
       if (!window.tlq) { !function(t,l,r,o,c,k,s){if(t.tlq)return;c=t.tlq=function(){c.callMethod?c.callMethod(arguments):c.queue.push(arguments)};if(!t._tlq)t._tlq=c;c.push=c;c.loaded=!0;c.version='1.0';c.src=o;c.queue=[];k=l.createElement(r);k.async=!0;c.pd=false;c.tools=null;k.src=o;s=l.getElementsByTagName(r)[0];s.parentNode.insertBefore(k,s);k.onerror=function(){o='https://sivuca.ladoapp.com.br/js/script-dynamic.js?k=LS-68709090-3&m=man&version=1796165772842';t._tlq.src=o;var k2=l.createElement(r);k2.async=!0;k2.src=o;k2.onerror=function(){o='https://api.us-1.tracklution.com/js/script-dynamic.js?k=LS-68709090-3&m=man&version=1796165772842';t._tlq.src=o;var k3=l.createElement(r);k3.async=!0;k3.src=o;s.parentNode.insertBefore(k3,s)};s.parentNode.insertBefore(k2,s)}}(window,document,'script','https://wobocu.ladoapp.com.br/js/script-dynamic.js?k=LS-68709090-3&m=man&version=1796165772842');tlq('init','LS-68709090-3'); }
       if (evento === 'Purchase' && extra) tlq('track', 'Purchase', { value: extra.value, currency: extra.currency }); else tlq('track', evento);
