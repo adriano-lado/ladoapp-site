@@ -6,18 +6,23 @@
 <title>Lado · Empresa no mapa</title>
 <meta name="description" content="Veja esta empresa no app Lado.">
 <meta name="theme-color" content="#1B2228">
+<meta property="og:title" content="Lado · Empresa no mapa">
+<meta property="og:description" content="Veja esta empresa no app Lado.">
+<meta property="og:image" content="https://ladoapp.com.br/logo.png">
+<meta property="og:image:width" content="512">
+<meta property="og:image:height" content="512">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../estilo.css?v=20261103j">
+<link rel="stylesheet" href="../estilo.css?v=20261111a">
 <script>/* Modo app: páginas abertas pelo app (?app=1) não mostram planos, preços nem links de compra. */
 (function(){var d=document.documentElement,on=/[?&]app=1(&|$)/.test(location.search);
 try{if(on)sessionStorage.setItem('ladoApp','1');on=on||sessionStorage.getItem('ladoApp')==='1';}catch(e){}
-if(on){d.classList.add('modo-app');if(/^\/(empresa|planos)\//.test(location.pathname))d.classList.add('app-bloq');}})();</script>
+if(on){d.classList.add('modo-app');if(/^\/(empresa|empresas|planos)\//.test(location.pathname))d.classList.add('app-bloq');}})();</script>
 <style>.modo-app .so-site{display:none!important}.app-bloq main>*{display:none!important}.app-bloq main::before{content:"Esta página não está disponível no app.";display:block;padding:64px 20px;text-align:center;font-size:18px}</style>
 </head>
 <body>
 <header class="topo">
   <a class="marca" href="../" aria-label="Lado, página inicial"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><clipPath id="pl"><rect width="50" height="100"/></clipPath><clipPath id="pr"><rect x="50" width="50" height="100"/></clipPath></defs><path clip-path="url(#pl)" d="M50 96C50 96 16 60 16 37a34 34 0 0 1 68 0C84 60 50 96 50 96z" fill="#E2483D"/><path clip-path="url(#pr)" d="M50 96C50 96 16 60 16 37a34 34 0 0 1 68 0C84 60 50 96 50 96z" fill="#2F66D8"/><circle cx="50" cy="37" r="12" fill="#fff"/></svg><span>lado</span></a>
-  <nav aria-label="Menu"><a href="../como-usar/">Como usar</a><a href="../#como-funciona">Como funciona</a><a class="so-site" href="../#empresas">Para empresas</a><a href="../suporte/">Suporte</a></nav>
+  <nav aria-label="Menu"><a href="../como-usar/">Como usar</a><a href="../#como-funciona">Como funciona</a><a class="so-site" href="../empresas/">Para empresas</a><a href="../suporte/">Suporte</a></nav>
 </header>
 <main>
 
@@ -31,8 +36,8 @@ if(on){d.classList.add('modo-app');if(/^\/(empresa|planos)\//.test(location.path
     <a class="botao" id="eAbrir" href="#">Abrir no app Lado</a>
     <div id="eLoja" style="margin-top:22px">
       <p class="sub" style="margin:0 0 8px">Ainda não tem o app? É grátis.</p>
-      <a class="botao claro" href="https://apps.apple.com/br/app/lado-empresas-no-mapa/id6831672111" target="_blank" rel="noopener" id="eApple">Baixar na App Store</a>
-      <a class="botao claro" href="https://play.google.com/store/apps/details?id=br.com.ladoapp" target="_blank" rel="noopener" id="eAndroid">Baixar na Google Play</a>
+      <a class="botao claro" href="https://apps.apple.com/br/app/lado-empresas-no-mapa/id6831672111?pt=129755269&amp;ct=site-empresa-compartilhada&amp;mt=8" target="_blank" rel="noopener" id="eApple">Baixar na App Store</a>
+      <a class="botao claro" href="https://play.google.com/store/apps/details?id=br.com.ladoapp&amp;referrer=utm_source%3Dsite%26utm_medium%3Dempresa-compartilhada%26utm_campaign%3Dempresa-compartilhada" target="_blank" rel="noopener" id="eAndroid">Baixar na Google Play</a>
     </div>
     <div id="eVagas" hidden style="text-align:left;margin-top:30px">
       <h2 style="margin:0 0 4px;font-size:20px">Vagas de emprego</h2>
@@ -43,8 +48,8 @@ if(on){d.classList.add('modo-app');if(/^\/(empresa|planos)\//.test(location.path
   <div id="eNada" hidden>
     <h1>Empresa fora do mapa</h1>
     <p class="sub">Esta empresa não está no mapa do Lado agora. Veja outras empresas perto de você no app.</p>
-    <a class="botao" href="https://apps.apple.com/br/app/lado-empresas-no-mapa/id6831672111" target="_blank" rel="noopener">Baixar na App Store</a>
-    <a class="botao" href="https://play.google.com/store/apps/details?id=br.com.ladoapp" target="_blank" rel="noopener">Baixar na Google Play</a>
+    <a class="botao" href="https://apps.apple.com/br/app/lado-empresas-no-mapa/id6831672111?pt=129755269&amp;ct=site-empresa-compartilhada&amp;mt=8" target="_blank" rel="noopener">Baixar na App Store</a>
+    <a class="botao" href="https://play.google.com/store/apps/details?id=br.com.ladoapp&amp;referrer=utm_source%3Dsite%26utm_medium%3Dempresa-compartilhada%26utm_campaign%3Dempresa-compartilhada" target="_blank" rel="noopener">Baixar na Google Play</a>
     <p class="spam"><a href="/">Conhecer o Lado</a></p>
   </div>
 </article>
