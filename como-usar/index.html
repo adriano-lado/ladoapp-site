@@ -296,19 +296,15 @@ if(document.documentElement.classList.contains('modo-app'))return;
 function ler(){try{return localStorage.getItem('ladoCookies')}catch(e){return null}}
 function gravar(v){try{localStorage.setItem('ladoCookies',v)}catch(e){}}
 function carregar(){
-  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
-  fbq('set','autoConfig',false,ID);
-  fbq('init',ID);
-  fbq('track','PageView');
-  /* Tracklution (01/12): mesmo aceite, so nomes de eventos, sem ContactInfo */
+  /* 02/12: a Tracklution envia ao Pixel da Meta (navegador e servidor, sem contar em dobro). Nosso fbq saiu para nao duplicar. */
   try{!function(t,l,r,o,c,k,s){if(t.tlq)return;c=t.tlq=function(){c.callMethod?c.callMethod(arguments):c.queue.push(arguments)};if(!t._tlq)t._tlq=c;c.push=c;c.loaded=!0;c.version='1.0';c.src=o;c.queue=[];k=l.createElement(r);k.async=!0;c.pd=false;c.tools=null;k.src=o;s=l.getElementsByTagName(r)[0];s.parentNode.insertBefore(k,s);k.onerror=function(){o='https://sivuca.ladoapp.com.br/js/script-dynamic.js?k=LS-68709090-3&m=man&version=1796165772842';t._tlq.src=o;var k2=l.createElement(r);k2.async=!0;k2.src=o;k2.onerror=function(){o='https://api.us-1.tracklution.com/js/script-dynamic.js?k=LS-68709090-3&m=man&version=1796165772842';t._tlq.src=o;var k3=l.createElement(r);k3.async=!0;k3.src=o;s.parentNode.insertBefore(k3,s)};s.parentNode.insertBefore(k2,s)}}(window,document,'script','https://wobocu.ladoapp.com.br/js/script-dynamic.js?k=LS-68709090-3&m=man&version=1796165772842');tlq('init','LS-68709090-3');tlq('track','PageView');}catch(x){}
   function tl(n){try{tlq('track',n)}catch(x){}}
   var visto=false,sec=document.getElementById('empresas');
-  if(sec&&'IntersectionObserver' in window){var o=new IntersectionObserver(function(es){if(!visto&&es[0].isIntersecting){visto=true;fbq('track','ViewContent',{content_name:'Para empresas'});tl('ViewContent');o.disconnect();}},{threshold:0.3});o.observe(sec);}
+  if(sec&&'IntersectionObserver' in window){var o=new IntersectionObserver(function(es){if(!visto&&es[0].isIntersecting){visto=true;tl('ViewContent');o.disconnect();}},{threshold:0.3});o.observe(sec);}
   document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href')||'';
-    if(/(^|\/)empresa\/?(#|$)/.test(h)){fbq('track','Lead',{content_name:'Cadastro empresa'});tl('Lead');}
-    else if(/apps\.apple\.com|play\.google\.com/.test(h)){fbq('track','Lead',{content_name:'Baixar app'});tl('Lead');}
-    else if(/wa\.me\/5527992650771/.test(h)){fbq('track','Contact',{content_name:'WhatsApp suporte'});tl('Contact');}},true);
+    if(/(^|\/)empresa\/?(#|$)/.test(h))tl('Lead');
+    else if(/apps\.apple\.com|play\.google\.com/.test(h))tl('Lead');
+    else if(/wa\.me\/5527992650771/.test(h))tl('Contact');},true);
 }
 var c=ler();
 if(c==='sim'){carregar();return;}
