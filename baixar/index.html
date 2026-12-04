@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lado · Baixe o app e coloque sua loja no mapa</title>
+<meta name="description" content="Baixe o Lado grátis e coloque sua loja no mapa de quem está perto.">
+<meta name="theme-color" content="#1B2228">
+<meta property="og:title" content="Lado · Baixe o app e coloque sua loja no mapa">
+<meta property="og:description" content="Baixe o Lado grátis e coloque sua loja no mapa de quem está perto.">
+<meta property="og:image" content="https://ladoapp.com.br/logo.png">
+<meta property="og:image:width" content="512">
+<meta property="og:image:height" content="512">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../estilo.css?v=20261111a">
+<script>/* Modo app: páginas abertas pelo app (?app=1) não mostram planos, preços nem links de compra. */
+(function(){var d=document.documentElement,on=/[?&]app=1(&|$)/.test(location.search);
+try{if(on)sessionStorage.setItem('ladoApp','1');on=on||sessionStorage.getItem('ladoApp')==='1';}catch(e){}
+if(on){d.classList.add('modo-app');if(/^\/(empresa|empresas|planos)\//.test(location.pathname))d.classList.add('app-bloq');}})();</script>
+<script>/* Origem do cadastro (20/11): guarda neste aparelho, por 30 dias, só o nome da campanha do link (utm_*).
+Não é cookie de terceiros, não vai para a Meta; vira um registro da empresa quando ela se cadastra. */
+(function(){try{if(/[?&]app=1(&|$)/.test(location.search))return;var q=new URLSearchParams(location.search),o={},n=0;
+['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].forEach(function(k){var v=q.get(k);if(v){o[k]=v.slice(0,100);n++;}});
+if(!n)return;var a=null;try{a=JSON.parse(localStorage.getItem('ladoOrigem')||'null');}catch(e){}
+if(a&&a.t&&Date.now()-a.t<30*864e5)return;o.pagina=location.pathname.slice(0,100);o.t=Date.now();localStorage.setItem('ladoOrigem',JSON.stringify(o));}catch(e){}})();</script>
+<script>/* Funil anônimo (02/12): conta passos por página e origem do anúncio, sem cookies e sem identificar ninguém. Não vai para a Meta. */
+(function(){try{
+if(/[?&]app=1(&|$)/.test(location.search)||document.documentElement.classList.contains('modo-app'))return;
+var p=location.pathname.replace(/\/+$/,''),pg=p===''?'inicio':p.replace(/^\//,'');
+if(['inicio','comece','empresas','como-usar','empresa','baixar'].indexOf(pg)<0)return;
+var q=new URLSearchParams(location.search),o=null;try{o=JSON.parse(localStorage.getItem('ladoOrigem')||'null');}catch(e){}
+var src=q.get('utm_source')||(o&&o.utm_source)||'',ad=q.get('utm_content')||(o&&o.utm_content)||'';
+var org=src?(src+(ad?':'+ad:'')):'(direto)';
+var vistos={};try{vistos=JSON.parse(sessionStorage.getItem('ladoFunil')||'{}');}catch(e){}
+function marca(passo,umaVez){var k=pg+'.'+passo;if(umaVez&&vistos[k])return;vistos[k]=1;try{sessionStorage.setItem('ladoFunil',JSON.stringify(vistos));}catch(e){}
+fetch('https://oxhedfbrgdaxbwkjtwiz.supabase.co/rest/v1/rpc/registrar_funil',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json',apikey:'sb_publishable_3HAUdFwaNBw8sEsGrVPtkw_OdzNtd15'},body:JSON.stringify({p_pagina:pg,p_passo:passo,p_origem:org})}).catch(function(){});}
+window.ladoFunil=function(passo){marca(passo,true);};
+marca('visita',true);
+var rolou=false;window.addEventListener('scroll',function(){if(rolou)return;var h=document.documentElement;if((window.scrollY+window.innerHeight)/h.scrollHeight>=0.5){rolou=true;marca('rolou',true);}},{passive:true});
+document.addEventListener('click',function(ev){var t=ev.target;if(!t||!t.closest)return;
+if(t.closest('#ckSim')){marca('aceitou_cookies',true);return;}if(t.closest('#ckNao')){marca('recusou_cookies',true);return;}
+var a=t.closest('a[href]');if(!a)return;var h=a.getAttribute('href')||'';
+if(/(^|\/)empresa\/?(#|\?|$)/.test(h))marca('cadastrar',true);
+else if(/apps\.apple\.com/.test(h))marca('loja_ios',true);
+else if(/play\.google\.com/.test(h))marca('loja_android',true);
+else if(/wa\.me\//.test(h))marca('whatsapp',true);},true);
+}catch(e){}})();</script>
+<style>.modo-app .so-site{display:none!important}.app-bloq main>*{display:none!important}.app-bloq main::before{content:"Esta página não está disponível no app.";display:block;padding:64px 20px;text-align:center;font-size:18px}</style>
+</head>
+<body>
+<header class="topo">
+  <a class="marca" href="../" aria-label="Lado, página inicial"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><clipPath id="pl"><rect width="50" height="100"/></clipPath><clipPath id="pr"><rect x="50" width="50" height="100"/></clipPath></defs><path clip-path="url(#pl)" d="M50 96C50 96 16 60 16 37a34 34 0 0 1 68 0C84 60 50 96 50 96z" fill="#E2483D"/><path clip-path="url(#pr)" d="M50 96C50 96 16 60 16 37a34 34 0 0 1 68 0C84 60 50 96 50 96z" fill="#2F66D8"/><circle cx="50" cy="37" r="12" fill="#fff"/></svg><span>lado</span></a>
+  
+</header>
+<main>
+<section class="bx">
+  <span class="bx-tag">Para donos de comércio · Grátis</span>
+  <h1>Baixe o Lado e coloque sua loja no mapa</h1>
+  <p class="bx-sub">Quem está perto encontra sua loja, vê sua oferta e chama você no WhatsApp. Cadastro pelo celular, em poucos minutos.</p>
+  <p class="bx-abrindo" id="bxAbrindo" hidden>Abrindo a loja de aplicativos…</p>
+  <div class="bx-lojas" id="bxLojas">
+    <a class="ct-loja" id="bxIos" href="https://apps.apple.com/br/app/lado-empresas-no-mapa/id6831672111?pt=129755269&amp;ct=site-baixar&amp;mt=8" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.47.83-.72 0-1.82-.81-3-.79-1.54.02-2.96.9-3.76 2.28-1.6 2.78-.41 6.9 1.15 9.15.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.38 0 1.77.74 2.98.72 1.23-.02 2.01-1.12 2.77-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.4-.92-2.42-3.65zM14.1 5.86c.63-.77 1.06-1.83.94-2.89-.91.04-2.01.61-2.66 1.37-.58.67-1.09 1.76-.96 2.8 1.02.08 2.05-.52 2.68-1.28z"/></svg><span><small>Baixar na</small>App Store</span></a>
+    <a class="ct-loja" id="bxAnd" href="https://play.google.com/store/apps/details?id=br.com.ladoapp&amp;referrer=utm_source%3Dsite%26utm_medium%3Dbaixar%26utm_campaign%3Dbaixar" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.6 2.3c-.2.2-.3.6-.3 1v17.4c0 .4.1.8.3 1l9.6-9.7zM14.3 13.1l2.9 2.9-11.8 6.7c-.4.2-.8.3-1.1.2zM17.8 9.6l3.1 1.8c.9.5.9 1.3 0 1.8l-3.1 1.8-3.1-3.1zM4.3 1.1c.3-.1.7 0 1.1.2l11.8 6.7-2.9 2.9z"/></svg><span><small>Disponível no</small>Google Play</span></a>
+  </div>
+  <p class="bx-alt">Prefere pelo site? <a href="/empresa/">Cadastrar pelo site</a> · <a href="https://wa.me/5527992650771?text=Ol%C3%A1!%20Vi%20o%20an%C3%BAncio%20do%20Lado%20e%20quero%20ajuda%20para%20cadastrar%20minha%20empresa." target="_blank" rel="noopener">Ajuda pelo WhatsApp</a></p>
+</section>
+<style>
+.bx{margin:24px auto 40px;max-width:560px;background:var(--sup);border:1px solid var(--borda);border-radius:24px;padding:32px 24px;text-align:center;box-shadow:0 14px 40px rgba(27,34,40,.08)}
+.bx-tag{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--dir);background:rgba(37,86,190,.09);border-radius:999px;padding:6px 12px}
+.bx h1{font-family:"Familjen Grotesk",sans-serif;font-size:clamp(28px,6vw,40px);line-height:1.08;letter-spacing:-1px;margin:16px 0 10px}
+.bx-sub{color:var(--texto2);font-size:17px;margin:0 0 20px}
+.bx-abrindo{font-weight:700;margin:0 0 12px}
+.bx-lojas{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.bx-lojas.so-um{grid-template-columns:1fr}
+.so-ios #bxAnd,.so-and #bxIos{display:none}
+.ct-loja{display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;border:2px solid var(--texto);border-radius:14px;background:var(--sup);color:var(--texto);text-decoration:none;font-weight:700;font-size:16px;line-height:1.1}
+.ct-loja svg{width:22px;height:22px;flex:none}
+.ct-loja small{display:block;font-weight:600;font-size:11px;color:var(--texto2)}
+.bx-alt{margin:18px 0 0;font-size:14px;color:var(--texto2)}
+</style>
+<script>/* 04/12: página dos anúncios de download. No celular abre direto a loja certa, com a origem do anúncio (só o nome da campanha). Sem cookies e sem pixel. */
+(function(){try{
+var l=document.getElementById('bxLojas'),ai=document.getElementById('bxIos'),aa=document.getElementById('bxAnd');
+var ua=navigator.userAgent||'',ios=/iPhone|iPod/.test(ua),and=/Android/i.test(ua);
+var q=new URLSearchParams(location.search),o=null;try{o=JSON.parse(localStorage.getItem('ladoOrigem')||'null');}catch(e){}
+function v(k,d){var x=q.get(k)||(o&&o[k])||d;return String(x).replace(/[^\w.-]/g,'-').slice(0,40);}
+var src=v('utm_source','site'),med=v('utm_medium','baixar'),cam=v('utm_campaign','baixar'),cont=(q.get('utm_content')||(o&&o.utm_content))?v('utm_content',''):'';
+aa.href='https://play.google.com/store/apps/details?id=br.com.ladoapp&referrer='+encodeURIComponent('utm_source='+src+'&utm_medium='+med+'&utm_campaign='+cam+(cont?'&utm_content='+cont:''));
+ai.href='https://apps.apple.com/br/app/lado-empresas-no-mapa/id6831672111?pt=129755269&ct='+encodeURIComponent((src+'-'+cam+(cont?'-'+cont:'')).slice(0,40))+'&mt=8';
+if(ios||and){l.classList.add('so-um',ios?'so-ios':'so-and');
+  if(!/[?&]app=1(&|$)/.test(location.search)){document.getElementById('bxAbrindo').hidden=false;
+    try{window.ladoFunil&&window.ladoFunil(ios?'loja_ios':'loja_android');}catch(e){}
+    setTimeout(function(){location.replace(ios?ai.href:aa.href);},350);}}
+}catch(e){}})();</script>
+
+</main>
+<footer class="rodape"><div class="in">
+  <div class="col">
+    <a class="marca pequena" href="../" aria-label="Lado, página inicial"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><clipPath id="pl"><rect width="50" height="100"/></clipPath><clipPath id="pr"><rect x="50" width="50" height="100"/></clipPath></defs><path clip-path="url(#pl)" d="M50 96C50 96 16 60 16 37a34 34 0 0 1 68 0C84 60 50 96 50 96z" fill="#E2483D"/><path clip-path="url(#pr)" d="M50 96C50 96 16 60 16 37a34 34 0 0 1 68 0C84 60 50 96 50 96z" fill="#2F66D8"/><circle cx="50" cy="37" r="12" fill="#fff"/></svg><span>lado</span></a>
+    <span>O comércio do bairro no mapa.</span>
+    <span>© 2026 Lado · CNPJ 51.316.465/0001-97</span>
+  </div>
+  <nav class="col" aria-label="Políticas">
+    <strong>Políticas</strong>
+    <a href="../termos/">Termos de uso</a>
+    <a href="../privacidade/">Política de privacidade</a>
+    <a href="../nao-reconheco/">Não reconheço um cadastro</a>
+    <a href="../excluir-conta/">Excluir minha conta</a>
+  </nav>
+  <nav class="col" aria-label="Contato">
+    <strong>Contato</strong>
+    <a href="https://wa.me/5527992650771?text=Ol%C3%A1!%20Preciso%20de%20ajuda%20com%20o%20app%20Lado." target="_blank" rel="noopener">WhatsApp (27) 99265-0771</a>
+    <a href="https://www.instagram.com/ladoapp.oficial/" target="_blank" rel="noopener"><img src="/instagram.png" width="18" height="18" alt="" style="vertical-align:-4px;margin-right:6px">Instagram @ladoapp.oficial</a>
+    <a href="mailto:contato@ladoapp.com.br">contato@ladoapp.com.br</a>
+    <a href="../suporte/">Central de suporte</a>
+  </nav>
+</div></footer>
+
+</body>
+</html>
