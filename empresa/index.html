@@ -130,6 +130,7 @@ else if(/wa\.me\//.test(h))marca('whatsapp',true);},true);
       <button class="link" id="btnEsqueci" type="button">Esqueci a senha</button>
     </form>
     <div id="msgEntrar"></div>
+    <p class="spam" style="margin-top:14px">Prefere ajuda? <a href="https://wa.me/5527992650771?text=Ol%C3%A1!%20Quero%20ajuda%20para%20cadastrar%20minha%20empresa%20no%20Lado." target="_blank" rel="noopener">A gente cadastra com você pelo WhatsApp</a>.</p>
   </div>
 
   <!-- ============ CADASTRO DA EMPRESA ============ -->
@@ -335,13 +336,14 @@ let cupom = null;
 
 /* ---------------- Entrar / criar conta ---------------- */
 let modo = 'entrar';
+const F = (p) => { try { window.ladoFunil && window.ladoFunil(p); } catch (_) {} };
 function trocarModo(m) {
   modo = m; $('abaEntrar').classList.toggle('on', m === 'entrar'); $('abaCriar').classList.toggle('on', m === 'criar');
   $('campoSenha2').classList.toggle('oculto', m !== 'criar'); $('btnEsqueci').classList.toggle('oculto', m !== 'entrar');
   $('btnEntrar').textContent = m === 'entrar' ? 'Entrar' : 'Criar conta'; msg('msgEntrar');
 }
 $('abaEntrar').onclick = () => trocarModo('entrar');
-$('abaCriar').onclick = () => trocarModo('criar');
+$('abaCriar').onclick = () => { trocarModo('criar'); F('aba_criar'); };
 // Botão Mostrar/Ocultar senha
 document.querySelectorAll('[data-olho]').forEach(b => b.onclick = () => {
   const i = $(b.dataset.olho); const ver = i.type === 'password';
@@ -363,6 +365,7 @@ $('formEntrar').onsubmit = async (ev) => {
       if (error) throw new Error(/registered|already/i.test(error.message) ? 'Este e-mail já tem conta. Use "Entrar".' : 'Não foi possível criar a conta agora.');
       // E-mail que já tem conta: o Supabase não dá erro nem manda e-mail (para não revelar contas). Avisamos aqui.
       if (data.user && Array.isArray(data.user.identities) && data.user.identities.length === 0) { trocarModo('entrar'); throw new Error('Este e-mail já tem conta no Lado. Entre com sua senha ou toque em "Esqueci a senha".'); }
+      F('conta_criada');
       if (data.session) { await iniciar(); return; }
       msg('msgEntrar', 'ok', `Conta criada! Enviamos um link de confirmação para <strong>${esc(email)}</strong>. Abra o link e depois entre aqui.` + SPAM);
     }
@@ -380,7 +383,8 @@ $('btnSair').onclick = async () => { await sb.auth.signOut(); location.href = AQ
 /* ---------------- Início ---------------- */
 async function iniciar() {
   const { data: { session } } = await sb.auth.getSession();
-  if (!session) { $('titulo').textContent = 'Sua empresa no Lado'; mostrar('telaEntrar'); return; }
+  if (!session) { $('titulo').textContent = 'Sua empresa no Lado'; mostrar('telaEntrar'); F('tela_entrar'); return; }
+  F('logado');
   const { data, error } = await sb.rpc('minha_empresa');
   empresa = (data && data[0]) || null;
   if (error || !empresa) { abrirCadastro(); return; }
@@ -732,7 +736,7 @@ async function chamarCodigo(corpo) {
   return data;
 }
 async function abrirVerificacao() {
-  mostrar('telaVerificar'); $('titulo').textContent = empresa.nome_fantasia;
+  mostrar('telaVerificar'); $('titulo').textContent = empresa.nome_fantasia; F('tela_verificar');
   $('subtitulo').textContent = 'Falta só confirmar que você fala pela empresa.';
   try {
     const o = await chamarCodigo({ acao: 'opcoes', empresa_id: empresa.id });
@@ -750,7 +754,7 @@ $('btnEnviarCodigo').onclick = async () => {
   msg('msgVerif'); $('btnEnviarCodigo').disabled = true;
   try {
     const r = await chamarCodigo({ acao: 'enviar', empresa_id: empresa.id, canal: 'email' });
-    $('caixaCodigo').classList.remove('oculto');
+    $('caixaCodigo').classList.remove('oculto'); F('codigo_enviado');
     msg('msgVerif', 'ok', `Código enviado para <strong>${esc(r.destino)}</strong>. Vale por 15 minutos.` + SPAM);
     setTimeout(() => { $('btnEnviarCodigo').disabled = false; $('btnEnviarCodigo').textContent = 'Reenviar código'; }, 60000);
   } catch (e) { msg('msgVerif', 'erro', e.message === 'LIMITE' ? 'Muitos envios. Espere um pouco e tente de novo.' : 'Não foi possível enviar agora. Tente de novo em instantes.'); $('btnEnviarCodigo').disabled = false; }
@@ -777,7 +781,7 @@ function abrirCadastro() {
   irPasso(1); desenharTipos();
 }
 function irPasso(n) {
-  cad.passo = n; msg('msgCadastro');
+  cad.passo = n; msg('msgCadastro'); F('cad_passo' + n);
   document.querySelectorAll('[data-passo]').forEach(d => d.classList.toggle('oculto', Number(d.dataset.passo) !== n));
   document.querySelectorAll('.passos span').forEach((s, i) => s.classList.toggle('on', i < n));
   $('passoTxt').textContent = `Passo ${n} de 5 · ${['Empresa','Você','Endereço no mapa','Lado','Autorização'][n-1]}`;
