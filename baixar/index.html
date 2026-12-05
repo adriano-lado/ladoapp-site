@@ -54,29 +54,68 @@ else if(/wa\.me\//.test(h))marca('whatsapp',true);},true);
 </header>
 <main>
 <section class="bx">
-  <span class="bx-tag">Para donos de comércio · Grátis</span>
-  <h1>Baixe o Lado e coloque sua loja no mapa</h1>
-  <p class="bx-sub">Quem está perto encontra sua loja, vê sua oferta e chama você no WhatsApp. Cadastro pelo celular, em poucos minutos.</p>
-  <p class="bx-abrindo" id="bxAbrindo" hidden>Abrindo a loja de aplicativos…</p>
+  <div class="bx-topo">
+    <div class="bx-mapa" aria-hidden="true">
+      <svg class="bx-pino bx-p1" viewBox="0 0 24 24"><path d="M12 22s-7-7.2-7-12.2A7 7 0 0 1 19 9.8C19 14.8 12 22 12 22z"/><circle cx="12" cy="9.6" r="2.6" fill="#1B2228"/></svg>
+      <svg class="bx-pino bx-p2" viewBox="0 0 24 24"><path d="M12 22s-7-7.2-7-12.2A7 7 0 0 1 19 9.8C19 14.8 12 22 12 22z"/><circle cx="12" cy="9.6" r="2.6" fill="#1B2228"/></svg>
+      <svg class="bx-pino bx-p3" viewBox="0 0 24 24"><path d="M12 22s-7-7.2-7-12.2A7 7 0 0 1 19 9.8C19 14.8 12 22 12 22z"/><circle cx="12" cy="9.6" r="2.6" fill="#1B2228"/></svg>
+      <svg class="bx-logo" viewBox="0 0 100 100"><defs><clipPath id="bxL"><rect width="50" height="100"/></clipPath><clipPath id="bxR"><rect x="50" width="50" height="100"/></clipPath></defs><path clip-path="url(#bxL)" d="M50 96C50 96 16 60 16 37a34 34 0 0 1 68 0C84 60 50 96 50 96z" fill="#E2483D"/><path clip-path="url(#bxR)" d="M50 96C50 96 16 60 16 37a34 34 0 0 1 68 0C84 60 50 96 50 96z" fill="#2F66D8"/><circle cx="50" cy="37" r="12" fill="#fff"/></svg>
+      <span class="bx-onda"></span>
+    </div>
+    <span class="bx-tag">Para donos de comércio · Grátis</span>
+    <h1>Baixe o Lado e coloque sua loja <span class="bx-real">no mapa</span></h1>
+    <p class="bx-sub">Quem está perto encontra sua loja, vê sua oferta e chama você no WhatsApp.</p>
+  </div>
+  <ul class="bx-benef">
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Grátis para começar</li>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Cadastro em poucos minutos</li>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Clientes da sua região</li>
+  </ul>
+  <p class="bx-abrindo" id="bxAbrindo" hidden><span class="bx-gira"></span>Abrindo a loja de aplicativos…</p>
   <div class="bx-lojas" id="bxLojas">
     <a class="ct-loja" id="bxIos" href="https://apps.apple.com/br/app/lado-empresas-no-mapa/id6831672111?pt=129755269&amp;ct=site-baixar&amp;mt=8" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.47.83-.72 0-1.82-.81-3-.79-1.54.02-2.96.9-3.76 2.28-1.6 2.78-.41 6.9 1.15 9.15.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.38 0 1.77.74 2.98.72 1.23-.02 2.01-1.12 2.77-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.4-.92-2.42-3.65zM14.1 5.86c.63-.77 1.06-1.83.94-2.89-.91.04-2.01.61-2.66 1.37-.58.67-1.09 1.76-.96 2.8 1.02.08 2.05-.52 2.68-1.28z"/></svg><span><small>Baixar na</small>App Store</span></a>
-    <a class="ct-loja" id="bxAnd" href="https://play.google.com/store/apps/details?id=br.com.ladoapp&amp;referrer=utm_source%3Dsite%26utm_medium%3Dbaixar%26utm_campaign%3Dbaixar" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.6 2.3c-.2.2-.3.6-.3 1v17.4c0 .4.1.8.3 1l9.6-9.7zM14.3 13.1l2.9 2.9-11.8 6.7c-.4.2-.8.3-1.1.2zM17.8 9.6l3.1 1.8c.9.5.9 1.3 0 1.8l-3.1 1.8-3.1-3.1zM4.3 1.1c.3-.1.7 0 1.1.2l11.8 6.7-2.9 2.9z"/></svg><span><small>Disponível no</small>Google Play</span></a>
+    <a class="ct-loja" id="bxAnd" href="https://play.google.com/store/apps/details?id=br.com.ladoapp&amp;referrer=utm_source%3Dsite%26utm_medium%3Dbaixar%26utm_campaign%3Dbaixar" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#34A853" d="M3.6 2.3c-.2.2-.3.6-.3 1v17.4c0 .4.1.8.3 1l9.6-9.7z"/><path fill="#EA4335" d="M14.3 13.1l2.9 2.9-11.8 6.7c-.4.2-.8.3-1.1.2z"/><path fill="#FBBC04" d="M17.8 9.6l3.1 1.8c.9.5.9 1.3 0 1.8l-3.1 1.8-3.1-3.1z"/><path fill="#4285F4" d="M4.3 1.1c.3-.1.7 0 1.1.2l11.8 6.7-2.9 2.9z"/></svg><span><small>Disponível no</small>Google Play</span></a>
   </div>
-  <p class="bx-alt">Prefere pelo site? <a href="/empresa/">Cadastrar pelo site</a> · <a href="https://wa.me/5527992650771?text=Ol%C3%A1!%20Vi%20o%20an%C3%BAncio%20do%20Lado%20e%20quero%20ajuda%20para%20cadastrar%20minha%20empresa." target="_blank" rel="noopener">Ajuda pelo WhatsApp</a></p>
+  <p class="bx-alt">Prefere pelo site? <a href="/empresa/">Cadastrar pelo site</a> · <a class="bx-wpp" href="https://wa.me/5527992650771?text=Ol%C3%A1!%20Vi%20o%20an%C3%BAncio%20do%20Lado%20e%20quero%20ajuda%20para%20cadastrar%20minha%20empresa." target="_blank" rel="noopener">Ajuda pelo WhatsApp</a></p>
 </section>
 <style>
-.bx{margin:24px auto 40px;max-width:560px;background:var(--sup);border:1px solid var(--borda);border-radius:24px;padding:32px 24px;text-align:center;box-shadow:0 14px 40px rgba(27,34,40,.08)}
-.bx-tag{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--dir);background:rgba(37,86,190,.09);border-radius:999px;padding:6px 12px}
-.bx h1{font-family:"Familjen Grotesk",sans-serif;font-size:clamp(28px,6vw,40px);line-height:1.08;letter-spacing:-1px;margin:16px 0 10px}
-.bx-sub{color:var(--texto2);font-size:17px;margin:0 0 20px}
-.bx-abrindo{font-weight:700;margin:0 0 12px}
-.bx-lojas{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.bx{margin:24px auto 40px;max-width:580px;background:var(--sup);border:1px solid var(--borda);border-radius:28px;overflow:hidden;text-align:center;box-shadow:0 24px 60px rgba(27,34,40,.16)}
+.bx-topo{position:relative;padding:34px 24px 30px;color:#fff;background:radial-gradient(120% 90% at 50% 0%,#24354A 0%,#1B2228 62%,#141A1F 100%);overflow:hidden}
+.bx-topo::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:34px 34px;-webkit-mask-image:radial-gradient(80% 80% at 50% 30%,#000 40%,transparent 100%);mask-image:radial-gradient(80% 80% at 50% 30%,#000 40%,transparent 100%)}
+.bx-topo>*{position:relative}
+.bx-mapa{position:relative;height:96px;margin:0 auto 10px;width:220px}
+.bx-logo{position:absolute;left:50%;top:6px;width:76px;height:76px;transform:translateX(-50%);filter:drop-shadow(0 10px 18px rgba(0,0,0,.45));animation:bxPula 2.6s ease-in-out infinite}
+.bx-onda{position:absolute;left:50%;bottom:2px;width:70px;height:16px;margin-left:-35px;border-radius:50%;background:rgba(255,255,255,.16);animation:bxOnda 2.6s ease-in-out infinite}
+.bx-pino{position:absolute;width:26px;height:26px}
+.bx-p1{left:8px;top:40px;width:24px;height:24px;fill:#F2B544}
+.bx-p2{right:14px;top:22px;fill:#3DC08A}
+.bx-p3{right:44px;top:66px;width:18px;height:18px;fill:rgba(255,255,255,.5)}
+@keyframes bxPula{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,-7px)}}
+@keyframes bxOnda{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(.8);opacity:.6}}
+.bx-tag{display:inline-block;font-size:12.5px;font-weight:700;letter-spacing:.7px;text-transform:uppercase;color:#1B2228;background:#F2B544;border-radius:999px;padding:6px 13px}
+.bx h1{font-family:"Familjen Grotesk",sans-serif;font-size:clamp(30px,6.4vw,42px);line-height:1.06;letter-spacing:-1px;margin:16px 0 10px;color:#fff}
+.bx-real{white-space:nowrap;background:linear-gradient(transparent 62%,rgba(242,181,68,.55) 62%);padding:0 4px;border-radius:4px}
+.bx-sub{color:rgba(255,255,255,.82);font-size:17px;margin:0 auto;max-width:440px}
+.bx-benef{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:22px 22px 0;padding:0}
+.bx-benef li{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:700;color:var(--texto);background:rgba(31,122,77,.1);border-radius:999px;padding:7px 12px}
+.bx-benef svg{width:16px;height:16px;fill:none;stroke:var(--verde);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.bx-abrindo{display:flex;align-items:center;justify-content:center;gap:8px;font-weight:700;margin:20px 0 0}
+.bx-abrindo[hidden]{display:none}
+.bx-gira{width:16px;height:16px;border:2.5px solid var(--borda);border-top-color:var(--texto);border-radius:50%;animation:bxGira .8s linear infinite}
+@keyframes bxGira{to{transform:rotate(360deg)}}
+.bx-lojas{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px 22px 0}
 .bx-lojas.so-um{grid-template-columns:1fr}
 .so-ios #bxAnd,.so-and #bxIos{display:none}
-.ct-loja{display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;border:2px solid var(--texto);border-radius:14px;background:var(--sup);color:var(--texto);text-decoration:none;font-weight:700;font-size:16px;line-height:1.1}
-.ct-loja svg{width:22px;height:22px;flex:none}
-.ct-loja small{display:block;font-weight:600;font-size:11px;color:var(--texto2)}
-.bx-alt{margin:18px 0 0;font-size:14px;color:var(--texto2)}
+.ct-loja{display:flex;align-items:center;justify-content:center;gap:11px;min-height:62px;border-radius:16px;background:#0E1216;color:#fff;text-decoration:none;font-weight:700;font-size:18px;line-height:1.1;text-align:left;box-shadow:0 10px 22px rgba(14,18,22,.28);transition:transform .15s ease,box-shadow .15s ease}
+.ct-loja:hover{transform:translateY(-2px);box-shadow:0 14px 28px rgba(14,18,22,.34)}
+.ct-loja svg{width:26px;height:26px;flex:none}
+.ct-loja small{display:block;font-weight:600;font-size:11.5px;color:rgba(255,255,255,.72)}
+@media (prefers-color-scheme: dark){.ct-loja{background:#fff;color:#0E1216}.ct-loja small{color:#5E6973}}
+.bx-alt{margin:20px 22px 26px;font-size:14.5px;color:var(--texto2)}
+.bx-alt a{font-weight:700;color:var(--texto)}
+.bx-alt a.bx-wpp{color:var(--verde)}
+@media (max-width:480px){.bx{margin:12px auto 28px;border-radius:22px}.bx-lojas{grid-template-columns:1fr}.bx-topo{padding:28px 18px 26px}}
+@media (prefers-reduced-motion: reduce){.bx-logo,.bx-onda,.bx-gira{animation:none}}
 </style>
 <script>/* 04/12: página dos anúncios de download. No celular abre direto a loja certa, com a origem do anúncio (só o nome da campanha). Sem cookies e sem pixel. */
 (function(){try{
